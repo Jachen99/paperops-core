@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.paperops.core.mapper.DemoMapper">
+
+    <!--
+        示例映射文件：演示自定义 SQL 与 MyBatis-Plus BaseMapper 共存的写法，
+        接入真实业务时可删除并替换为业务表的映射。
+    -->
+    <resultMap id="BaseResultMap" type="com.paperops.core.entity.DemoEntity">
+        <id column="id" property="id"/>
+        <result column="name" property="name"/>
+        <result column="create_time" property="createTime"/>
+    </resultMap>
+
+    <select id="selectByName" resultMap="BaseResultMap">
+        SELECT id, name, create_time
+        FROM demo
+        WHERE name = #{name}
+    </select>
+
+</mapper>
